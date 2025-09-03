@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { useLanguage } from "./LanguageContext";
+import LanguageSwitcher from "./LanguageSwitcher";
+import "./styles.css";
 
-function App() {
+const App = () => {
+  const { language, translations } = useLanguage();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <div className="card">
+        <div className="controls">
+          <span className="badge">
+            <span className="badge-dot" />
+            {language.toUpperCase()}
+          </span>
+          <LanguageSwitcher />
+        </div>
+
+        <h1 className="h1">{translations[language].hello}</h1>
+        <p className="lead">{translations[language].welcome}</p>
+
+        <p className="helper">{translations[language].change}</p>
+      </div>
     </div>
   );
-}
+};
 
 export default App;
